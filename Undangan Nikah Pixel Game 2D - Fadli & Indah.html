@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE WEDDING OF FADLI & INDAH — 16-Bit Pixel Quest</title>
+  <!-- Load Tailwind CSS for responsive layout & utility spacing -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load crisp pixel fonts from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* =========================================================================
+       PIXEL ART & RETRO 16-BIT THEME TOKENS
+       Inspired by Stardew Valley & Harvest Moon sunset meadow scenes
+       ========================================================================= */
+    :root {
+      --sky-top: #ffd6e0;
+      --sky-mid: #ffe8cc;
+      --sky-low: #fff4d6;
+      --hill-far: #b8c0ff;
+      --hill-mid: #95d5b2;
+      --grass-main: #74c69d;
+      --grass-dark: #52b788;
+      --wood-frame: #6f4518;
+      --wood-light: #a47148;
+      --parchment: #fffdf7;
+      --ink-dark: #2b2118;
+      --accent-rose: #e56b6f;
+      --accent-gold: #f4a261;
+      --accent-sky: #4ea8de;
+    }
+
+    * {
+      box-sizing: border-box;
+      image-rendering: pixelated;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'VT323', monospace;
+      background-color: #24192b;
+      background-image:
+        radial-gradient(#432c52 2px, transparent 2px),
+        radial-gradient(#352242 2px, #24192b 2px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: var(--ink-dark);
+      overflow-x: hidden;
+    }
+
+    .font-pixel-title {
+      font-family: 'Press Start 2P', monospace;
+      line-height: 1.5;
+    }
+
+    .font-pixel-body {
+      font-family: 'VT323', monospace;
+      letter-spacing: 0.03em;
+    }
+
+    /* Crisp multi-step pixel border frame */
+    .pixel-panel {
+      background-color: var(--parchment);
+      border: 4px solid var(--ink-dark);
+      box-shadow:
+        inset 0 0 0 4px var(--wood-light),
+        inset 0 0 0 8px #f6e7cb,
+        0 6px 0 rgba(43, 33, 24, 0.35);
+      border-radius: 10px;
+    }
+
+    .pixel-panel-dark {
+      background-color: #36251b;
+      color: #fff8eb;
+      border: 4px solid var(--ink-dark);
+      box-shadow:
+        inset 0 0 0 3px #8c583a,
+        0 5px 0 rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+    }
+
+    /* Tactile 16-bit buttons with press depth */
+    .pixel-btn {
+      font-family: 'Press Start 2P', monospace;
+      border: 3px solid var(--ink-dark);
+      box-shadow:
+        inset -3px -3px 0 rgba(0, 0, 0, 0.2),
+        inset 3px 3px 0 rgba(255, 255, 255, 0.35),
+        0 4px 0 var(--ink-dark);
+      transition: transform 0.08s steps(2), box-shadow 0.08s steps(2), filter 0.12s steps(2);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .pixel-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .pixel-btn:active {
+      transform: translateY(3px);
+      box-shadow:
+        inset -2px -2px 0 rgba(0, 0, 0, 0.2),
+        0 1px 0 var(--ink-dark);
+    }
+
+    .pixel-btn-active {
+      background-color: #f4a261 !important;
+      color: #2b2118 !important;
+      transform: translateY(2px);
+      box-shadow:
+        inset 0 2px 0 rgba(43, 33, 24, 0.35),
+        0 2px 0 var(--ink-dark);
+    }
+
+    /* Animated clouds & floating pixel hearts */
+    @keyframes driftCloudSlow {
+      0% {
+        transform: translateX(-140px);
+      }
+      100% {
+        transform: translateX(920px);
+      }
+    }
+
+    @keyframes driftCloudFast {
+      0% {
+        transform: translateX(-180px);
+      }
+      100% {
+        transform: translateX(920px);
+      }
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(10px) scale(0.8);
+        opacity: 0;
+      }
+      25% {
+        opacity: 1;
+      }
+      80% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(-48px) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    @keyframes idleBob {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes blinkPrompt {
+      0%, 49% {
+        opacity: 1;
+      }
+      50%, 100% {
+        opacity: 0.25;
+      }
+    }
+
+    .cloud-slow {
+      animation: driftCloudSlow 46s linear infinite;
+    }
+
+    .cloud-fast {
+      animation: driftCloudFast 32s linear infinite;
+    }
+
+    .heart-float-1 {
+      animation: floatHeart 2.8s steps(10) infinite;
+    }
+
+    .heart-float-2 {
+      animation: floatHeart 2.8s steps(10) 1.1s infinite;
+    }
+
+    .heart-float-3 {
+      animation: floatHeart 2.8s steps(10) 2.0s infinite;
+    }
+
+    .sprite-bob {
+      animation: idleBob 1.3s steps(2) infinite;
+    }
+
+    .blink-press {
+      animation: blinkPrompt 1.1s steps(1) infinite;
+    }
+
+    /* Pixel progress bar */
+    .stat-track {
+      height: 16px;
+      background: #e9dec8;
+      border: 3px solid var(--ink-dark);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .stat-fill {
+      height: 100%;
+      transition: width 0.5s steps(12);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-2 sm:p-4 md:p-6">
+  <!-- =========================================================================
+       MAIN GAME CONSOLE FRAME
+       ========================================================================= -->
+  <div class="w-full max-w-4xl mx-auto">
+    <!-- Top Utility Bar: Audio Toggle & Draft Badge -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+      <div class="inline-flex items-center gap-2 bg-[#fff6e5] text-[#2b2118] border-2 border-[#2b2118] rounded-full px-3 py-1 text-lg shadow">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#e56b6f]"></span>
+        <span class="font-pixel-body font-bold tracking-wide">PREVIEW / DRAFT EDITION — BANDUNG</span>
+      </div>
+
+      <!-- 8-Bit Chiptune Audio Toggle Pill -->
+      <button
+        id="audio-toggle-btn"
+        type="button"
+        aria-pressed="false"
+        class="inline-flex items-center gap-2 bg-[#36251b] hover:bg-[#4a3326] text-[#fff8eb] border-2 border-[#f4a261] rounded-full px-3.5 py-1.5 text-base sm:text-lg shadow cursor-pointer transition"
+      >
+        <span id="audio-icon" aria-hidden="true">🔇</span>
+        <span id="audio-label" class="font-pixel-body">8-BIT SFX: OFF</span>
+      </button>
+    </div>
+
+    <!-- Main Game Screen Container -->
+    <main class="pixel-panel overflow-hidden">
+      <!-- =====================================================================
+           SCENIC 16-BIT HEADER / WORLD BANNER (Always visible in game world)
+           ===================================================================== -->
+      <section
+        aria-label="Pixel Sunset Meadow Scene"
+        class="relative w-full h-52 sm:h-64 overflow-hidden border-b-4 border-[#2b2118]"
+        style="background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-low) 100%);"
+      >
+        <!-- Pixel Sun -->
+        <div
+          aria-hidden="true"
+          class="absolute top-6 right-8 sm:right-14 w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#ffbe55] border-4 border-[#ff9f1c] shadow-[0_0_0_4px_rgba(255,190,85,0.3)]"
+        ></div>
+
+        <!-- Animated Pixel Clouds (Inline SVG) -->
+        <div class="cloud-slow absolute top-7 left-0" aria-hidden="true">
+          <svg width="96" height="32" viewBox="0 0 24 8" fill="none">
+            <path d="M5 6H20V7H4V5H2V3H5V2H9V1H15V2H18V4H21V6Z" fill="#FFFFFF" />
+            <path d="M4 6H20V7H4V6Z" fill="#F3D5DE" />
+          </svg>
+        </div>
+
+        <div class="cloud-fast absolute top-14 left-12" aria-hidden="true">
+          <svg width="76" height="26" viewBox="0 0 24 8" fill="none">
+            <path d="M4 5H19V6H3V4H6V2H11V1H16V3H20V5Z" fill="#FFFDF9" />
+          </svg>
+        </div>
+
+        <!-- Distant Pastel Hills -->
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 800 120"
+          preserveAspectRatio="none"
+          class="absolute bottom-14 left-0 w-full h-20"
+        >
+          <path
+            d="M0 70 Q140 20 290 65 T580 55 T800 68 L800 120 L0 120 Z"
+            fill="#cdb4db"
+          />
+          <path
+            d="M0 84 Q180 42 360 78 T720 66 L800 76 L800 120 L0 120 Z"
+            fill="#95d5b2"
+          />
+        </svg>
+
+        <!-- Foreground Pixel Grass Strip -->
+        <div
+          aria-hidden="true"
+          class="absolute bottom-0 inset-x-0 h-16 border-t-4 border-[#2b2118]"
+          style="background: repeating-linear-gradient(90deg, #74c69d 0px, #74c69d 24px, #52b788 24px, #52b788 48px);"
+        ></div>
+
+        <!-- Decorative Pixel Flowers & Bushes -->
+        <div aria-hidden="true" class="absolute bottom-12 left-4 sm:left-10 flex items-end gap-3">
+          <!-- Pixel Tree / Bush -->
+          <svg width="48" height="44" viewBox="0 0 12 11" class="sprite-bob">
+            <rect x="5" y="8" width="2" height="3" fill="#6f4518" />
+            <rect x="2" y="4" width="8" height="4" fill="#40916c" />
+            <rect x="3" y="2" width="6" height="2" fill="#52b788" />
+            <rect x="4" y="1" width="4" height="1" fill="#74c69d" />
+          </svg>
+          <!-- Little Pixel Flowers -->
+          <svg width="24" height="20" viewBox="0 0 6 5">
+            <rect x="2" y="2" width="1" height="3" fill="#2d6a4f" />
+            <rect x="1" y="1" width="1" height="1" fill="#ff758f" />
+            <rect x="3" y="1" width="1" height="1" fill="#ff758f" />
+            <rect x="2" y="0" width="1" height="1" fill="#ff758f" />
+            <rect x="2" y="1" width="1" height="1" fill="#ffd166" />
+          </svg>
+        </div>
+
+        <!-- Center Stage: Groom & Bride Pixel Sprites + Floating Pixel Hearts -->
+        <div class="relative z-10 h-full flex flex-col items-center justify-end pb-10">
+          <!-- Floating Pixel Hearts -->
+          <div class="flex items-center gap-4 mb-1 h-9" aria-hidden="true">
+            <svg width="16" height="14" viewBox="0 0 8 7" class="heart-float-1">
+              <path d="M1 1H3V2H5V1H7V3H6V5H4V6H2V5H1V3Z" fill="#e63946" />
+              <rect x="2" y="2" width="1" height="1" fill="#ffb3c1" />
+            </svg>
+            <svg width="20" height="18" viewBox="0 0 8 7" class="heart-float-2">
+              <path d="M1 1H3V2H5V1H7V3H6V5H4V6H2V5H1V3Z" fill="#ff4d6d" />
+              <rect x="2" y="2" width="1" height="1" fill="#fff0f3" />
+            </svg>
+            <svg width="16" height="14" viewBox="0 0 8 7" class="heart-float-3">
+              <path d="M1 1H3V2H5V1H7V3H6V5H4V6H2V5H1V3Z" fill="#e63946" />
+              <rect x="2" y="2" width="1" height="1" fill="#ffb3c1" />
+            </svg>
+          </div>
+
+          <!-- Groom (Fadli) & Bride (Indah) Sprites -->
+          <div class="flex items-end gap-3 sm:gap-5">
+            <!-- Player 1: Groom Fadli -->
+            <div class="flex flex-col items-center sprite-bob">
+              <svg width="44" height="56" viewBox="0 0 11 14" aria-label="Sprite Mempelai Pria Fadli">
+                <!-- Hair -->
+                <rect x="3" y="0" width="5" height="2" fill="#2b2118" />
+                <rect x="2" y="1" width="1" height="2" fill="#2b2118" />
+                <!-- Face -->
+                <rect x="3" y="2" width="5" height="3" fill="#f1c29b" />
+                <!-- Eyes & Smile -->
+                <rect x="4" y="3" width="1" height="1" fill="#2b2118" />
+                <rect x="6" y="3" width="1" height="1" fill="#2b2118" />
+                <rect x="5" y="4" width="1" height="1" fill="#c97a63" />
+                <!-- Suit & Bowtie -->
+                <rect x="2" y="5" width="7" height="5" fill="#264653" />
+                <rect x="4" y="5" width="3" height="5" fill="#ffffff" />
+                <rect x="5" y="5" width="1" height="2" fill="#e63946" />
+                <!-- Arms -->
+                <rect x="1" y="6" width="1" height="3" fill="#264653" />
+                <rect x="9" y="6" width="1" height="3" fill="#264653" />
+                <!-- Trousers & Shoes -->
+                <rect x="3" y="10" width="2" height="3" fill="#1d3557" />
+                <rect x="6" y="10" width="2" height="3" fill="#1d3557" />
+                <rect x="3" y="13" width="2" height="1" fill="#2b2118" />
+                <rect x="6" y="13" width="2" height="1" fill="#2b2118" />
+              </svg>
+              <span class="mt-1 px-2 py-0.5 text-xs sm:text-sm font-pixel-body font-bold bg-[#264653] text-white rounded border border-[#2b2118]">
+                P1: FADLI
+              </span>
+            </div>
+
+            <!-- Player 2: Bride Indah -->
+            <div class="flex flex-col items-center sprite-bob" style="animation-delay: 0.35s;">
+              <svg width="44" height="56" viewBox="0 0 11 14" aria-label="Sprite Mempelai Wanita Indah">
+                <!-- Veil & Hair -->
+                <rect x="2" y="0" width="7" height="6" fill="#fff8f0" />
+                <rect x="3" y="1" width="5" height="2" fill="#4a2c2a" />
+                <rect x="5" y="0" width="1" height="1" fill="#ffd166" />
+                <!-- Face -->
+                <rect x="3" y="2" width="5" height="3" fill="#f5cba7" />
+                <!-- Eyes & Blush -->
+                <rect x="4" y="3" width="1" height="1" fill="#2b2118" />
+                <rect x="6" y="3" width="1" height="1" fill="#2b2118" />
+                <rect x="3" y="4" width="1" height="1" fill="#ff8fa3" />
+                <rect x="7" y="4" width="1" height="1" fill="#ff8fa3" />
+                <!-- Wedding Dress -->
+                <rect x="3" y="5" width="5" height="3" fill="#ffffff" />
+                <rect x="4" y="6" width="3" height="1" fill="#ffccd5" />
+                <path d="M2 8H9L10 12H1L2 8Z" fill="#fffdf9" />
+                <rect x="2" y="11" width="7" height="1" fill="#ffccd5" />
+                <!-- Shoes -->
+                <rect x="3" y="12" width="2" height="2" fill="#ff8fa3" />
+                <rect x="6" y="12" width="2" height="2" fill="#ff8fa3" />
+              </svg>
+              <span class="mt-1 px-2 py-0.5 text-xs sm:text-sm font-pixel-body font-bold bg-[#d95d78] text-white rounded border border-[#2b2118]">
+                P2: INDAH
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Decor: Pixel Cottage / Chapel Silhouette -->
+        <div aria-hidden="true" class="hidden sm:block absolute bottom-12 right-6">
+          <svg width="68" height="54" viewBox="0 0 17 13">
+            <!-- Roof -->
+            <path d="M8 1L1 6H16L8 1Z" fill="#e56b6f" />
+            <!-- Walls -->
+            <rect x="2" y="6" width="13" height="6" fill="#fff3e0" />
+            <!-- Door & Windows -->
+            <rect x="7" y="8" width="3" height="4" fill="#8d5524" />
+            <rect x="3" y="7" width="2" height="2" fill="#90e0ef" />
+            <rect x="12" y="7" width="2" height="2" fill="#90e0ef" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SCREEN 1: TITLE SCREEN ("PRESS START")
+           ===================================================================== -->
+      <section
+        id="title-screen"
+        class="p-5 sm:p-8 text-center flex flex-col items-center justify-center"
+      >
+        <p class="font-pixel-body text-lg sm:text-2xl text-[#8d5524] uppercase tracking-wider mb-2">
+          ✦ 16-BIT ROMANCE &amp; WEDDING QUEST ✦
+        </p>
+
+        <h1 class="font-pixel-title text-xl sm:text-3xl md:text-4xl text-[#2b2118] drop-shadow-[0_3px_0_#ffd6e0] mb-4">
+          THE WEDDING OF<br />
+          <span class="text-[#d94e67]">FADLI &amp; INDAH</span>
+        </h1>
+
+        <p class="max-w-xl font-pixel-body text-xl sm:text-2xl text-[#4a392b] leading-snug mb-6">
+          Sebuah petualangan baru segera dimulai! Bergabunglah dalam perayaan hari bahagia kami
+          sebagai <span class="font-bold text-[#264653]">Special Guest</span>.
+        </p>
+
+        <button
+          id="press-start-btn"
+          type="button"
+          class="pixel-btn bg-[#ff758f] text-white text-sm sm:text-lg px-6 sm:px-9 py-4 rounded-lg blink-press"
+        >
+          ▶ PRESS START
+        </button>
+
+        <p class="mt-4 font-pixel-body text-base sm:text-lg text-[#7f6a58]">
+          Tip: Kamu bisa langsung menjelajahi [STORY], [QUEST], [STATS], dan [RSVP &amp; GIFT].
+        </p>
+      </section>
+
+      <!-- =====================================================================
+           SCREEN 2: INTERACTIVE GAME WORLD (Hidden until PRESS START)
+           ===================================================================== -->
+      <div id="game-world" class="hidden">
+        <!-- Top Game Navigation Bar -->
+        <nav
+          aria-label="Game Scene Navigation"
+          class="bg-[#f3e5c8] border-b-4 border-[#2b2118] px-3 sm:px-6 py-3"
+        >
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+            <button
+              type="button"
+              data-tab="story"
+              class="nav-tab pixel-btn pixel-btn-active py-2.5 px-2 text-[11px] sm:text-xs rounded"
+            >
+              [STORY]
+            </button>
+            <button
+              type="button"
+              data-tab="quest"
+              class="nav-tab pixel-btn bg-[#fffdf7] text-[#2b2118] py-2.5 px-2 text-[11px] sm:text-xs rounded"
+            >
+              [QUEST]
+            </button>
+            <button
+              type="button"
+              data-tab="stats"
+              class="nav-tab pixel-btn bg-[#fffdf7] text-[#2b2118] py-2.5 px-2 text-[11px] sm:text-xs rounded"
+            >
+              [STATS]
+            </button>
+            <button
+              type="button"
+              data-tab="rsvp"
+              class="nav-tab pixel-btn bg-[#fffdf7] text-[#2b2118] py-2.5 px-2 text-[11px] sm:text-xs rounded"
+            >
+              [RSVP &amp; GIFT]
+            </button>
+          </div>
+        </nav>
+
+        <!-- Scene Content Container -->
+        <div class="p-4 sm:p-6 md:p-7 space-y-5">
+          <!-- -----------------------------------------------------------------
+               TAB 1: [STORY] CUTSCENE
+               ----------------------------------------------------------------- -->
+          <section id="tab-story" class="tab-panel space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-pixel-title text-sm sm:text-lg text-[#2b2118]">
+                CUTSCENE LOG — OUR JOURNEY
+              </h2>
+              <span
+                id="story-chapter-badge"
+                class="font-pixel-body text-lg sm:text-xl font-bold px-3 py-0.5 rounded bg-[#ffe5ec] border-2 border-[#2b2118] text-[#b53752]"
+              >
+                CHAPTER 1 / 4
+              </span>
+            </div>
+
+            <!-- Milestone Stepper Pills -->
+            <div class="flex flex-wrap gap-2" id="story-step-dots">
+              <!-- Populated/updated dynamically -->
+            </div>
+
+            <!-- Classic RPG Dialogue Box -->
+            <div class="pixel-panel-dark p-4 sm:p-6 min-h-[190px] flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3 pb-2 border-b-2 border-[#6f4518]">
+                  <span id="story-title" class="font-pixel-title text-xs sm:text-sm text-[#ffd166]">
+                    LEVEL 01: FIRST ENCOUNTER
+                  </span>
+                  <span id="story-year" class="font-pixel-body text-lg sm:text-xl text-[#95d5b2]">
+                    [2022 • BANDUNG]
+                  </span>
+                </div>
+
+                <p
+                  id="story-typewriter"
+                  class="font-pixel-body text-xl sm:text-2xl leading-relaxed text-[#fff8eb]"
+                ></p>
+              </div>
+
+              <div class="mt-5 pt-3 border-t border-[#5a3925] flex flex-wrap items-center justify-between gap-3">
+                <button
+                  id="story-prev-btn"
+                  type="button"
+                  class="pixel-btn bg-[#e9dec8] text-[#2b2118] text-[10px] sm:text-xs px-3.5 py-2.5 rounded"
+                >
+                  &lt;&lt; PREV
+                </button>
+
+                <div class="flex items-center gap-2">
+                  <button
+                    id="story-replay-btn"
+                    type="button"
+                    class="pixel-btn bg-[#90e0ef] text-[#2b2118] text-[10px] sm:text-xs px-3 py-2.5 rounded"
+                    title="Putar ulang teks"
+                  >
+                    ↻ REPLAY
+                  </button>
+                  <button
+                    id="story-next-btn"
+                    type="button"
+                    class="pixel-btn bg-[#f4a261] text-[#2b2118] text-[10px] sm:text-xs px-4 py-2.5 rounded"
+                  >
+                    NEXT &gt;&gt;
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- -----------------------------------------------------------------
+               TAB 2: [QUEST] EVENT DETAILS & PIXEL MINI-MAP
+               ----------------------------------------------------------------- -->
+          <section id="tab-quest" class="tab-panel hidden space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-pixel-title text-sm sm:text-lg text-[#2b2118]">
+                ACTIVE QUESTS — JADWAL ACARA
+              </h2>
+              <button
+                id="toggle-minimap-btn"
+                type="button"
+                class="pixel-btn bg-[#95d5b2] text-[#2b2118] text-[10px] sm:text-xs px-3.5 py-2 rounded"
+              >
+                🗺 TOGGLE MINI-MAP
+              </button>
+            </div>
+
+            <!-- Quest Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Main Quest: Akad Nikah -->
+              <article class="bg-[#fff8eb] border-3 border-[#2b2118] rounded-lg p-4 shadow-[0_4px_0_#2b2118] border-[3px]">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="font-pixel-title text-[10px] sm:text-xs px-2.5 py-1 rounded bg-[#ffd166] border-2 border-[#2b2118]">
+                    MAIN QUEST
+                  </span>
+                  <span class="font-pixel-body text-lg font-bold text-[#2d6a4f]">★ AKAD NIKAH</span>
+                </div>
+                <h3 class="font-pixel-title text-xs sm:text-sm text-[#2b2118] mt-3 mb-2">
+                  SAKRAL AKAD &amp; JANJI SUCI
+                </h3>
+                <ul class="font-pixel-body text-xl space-y-1 text-[#3d2e22]">
+                  <li>📅 <strong>Hari/Tgl:</strong> Minggu, 18 April 2027 <em>(Draft)</em></li>
+                  <li>⏰ <strong>Waktu:</strong> 08.00 – 10.00 WIB</li>
+                  <li>📍 <strong>Lokasi:</strong> Pendopo Taman Sari, Bandung</li>
+                </ul>
+              </article>
+
+              <!-- Side / Celebration Quest: Resepsi -->
+              <article class="bg-[#fff8eb] border-[3px] border-[#2b2118] rounded-lg p-4 shadow-[0_4px_0_#2b2118]">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="font-pixel-title text-[10px] sm:text-xs px-2.5 py-1 rounded bg-[#ffccd5] border-2 border-[#2b2118]">
+                    CELEBRATION QUEST
+                  </span>
+                  <span class="font-pixel-body text-lg font-bold text-[#c94a63]">♥ RESEPSI</span>
+                </div>
+                <h3 class="font-pixel-title text-xs sm:text-sm text-[#2b2118] mt-3 mb-2">
+                  PESTA SYUKURAN &amp; JAMUAN
+                </h3>
+                <ul class="font-pixel-body text-xl space-y-1 text-[#3d2e22]">
+                  <li>📅 <strong>Hari/Tgl:</strong> Minggu, 18 April 2027 <em>(Draft)</em></li>
+                  <li>⏰ <strong>Waktu:</strong> 11.30 – 15.00 WIB</li>
+                  <li>📍 <strong>Lokasi:</strong> Balai RW &amp; Garden Hall, Dago / Bandung</li>
+                </ul>
+              </article>
+            </div>
+
+            <!-- Toggleable Pixel Mini-Map & Location Note -->
+            <div
+              id="pixel-minimap-box"
+              class="bg-[#e8f6ef] border-[3px] border-[#2b2118] rounded-lg p-4 sm:p-5 shadow-[0_4px_0_#2b2118]"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h3 class="font-pixel-title text-xs sm:text-sm text-[#1b4332]">
+                  PIXEL MINI-MAP — BANDUNG SECTOR
+                </h3>
+                <span class="font-pixel-body text-lg bg-white px-2.5 py-0.5 rounded border-2 border-[#2b2118]">
+                  KOORDINAT: (-6.90, 107.61) • DRAFT
+                </span>
+              </div>
+
+              <!-- Stylised Pixel Map SVG -->
+              <div class="w-full overflow-hidden rounded border-3 border-[#2b2118] border-[3px] bg-[#d8f3dc]">
+                <svg viewBox="0 0 600 210" class="w-full h-40 sm:h-48 block" role="img" aria-label="Peta Piksel Lokasi Venue di Bandung">
+                  <!-- Grass & Park Blocks -->
+                  <rect width="600" height="210" fill="#b7e4c7" />
+                  <rect x="30" y="25" width="150" height="60" fill="#95d5b2" stroke="#40916c" stroke-width="2" />
+                  <rect x="410" y="120" width="160" height="65" fill="#95d5b2" stroke="#40916c" stroke-width="2" />
+
+                  <!-- Pixel Roads -->
+                  <rect x="0" y="96" width="600" height="22" fill="#f8f9fa" stroke="#2b2118" stroke-width="2" />
+                  <rect x="255" y="0" width="24" height="210" fill="#f8f9fa" stroke="#2b2118" stroke-width="2" />
+                  <line x1="0" y1="107" x2="600" y2="107" stroke="#ffd166" stroke-width="3" stroke-dasharray="10 10" />
+                  <line x1="267" y1="0" x2="267" y2="210" stroke="#ffd166" stroke-width="3" stroke-dasharray="10 10" />
+
+                  <!-- Road Labels -->
+                  <rect x="75" y="99" width="120" height="16" fill="#2b2118" />
+                  <text x="135" y="111" fill="#fff" font-size="11" font-family="VT323, monospace" text-anchor="middle">JL. RAYA BANDUNG</text>
+
+                  <rect x="285" y="32" width="110" height="16" fill="#2b2118" />
+                  <text x="340" y="44" fill="#fff" font-size="11" font-family="VT323, monospace" text-anchor="middle">JL. DAGO / TAMAN</text>
+
+                  <!-- Venue Pin -->
+                  <g transform="translate(385, 58)">
+                    <rect x="0" y="0" width="18" height="18" fill="#e63946" stroke="#2b2118" stroke-width="2" />
+                    <rect x="6" y="18" width="6" height="8" fill="#2b2118" />
+                    <rect x="5" y="5" width="8" height="8" fill="#fff" />
+                  </g>
+                  <rect x="410" y="58" width="168" height="26" rx="4" fill="#fffdf7" stroke="#2b2118" stroke-width="2" />
+                  <text x="494" y="75" fill="#2b2118" font-size="14" font-weight="bold" font-family="VT323, monospace" text-anchor="middle">
+                    ★ VENUE (DRAFT PREVIEW)
+                  </text>
+                </svg>
+              </div>
+
+              <p class="mt-3 font-pixel-body text-lg sm:text-xl text-[#2b2118]">
+                <strong>Catatan Lokasi:</strong> Detail tanggal, jam, dan nama gedung di atas masih berupa <em>placeholder draft</em> untuk pratinjau konsep. Akses parkir luas tersedia di area depan venue.
+              </p>
+            </div>
+          </section>
+
+          <!-- -----------------------------------------------------------------
+               TAB 3: [STATS] CHARACTER PROFILES
+               ----------------------------------------------------------------- -->
+          <section id="tab-stats" class="tab-panel hidden space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-pixel-title text-sm sm:text-lg text-[#2b2118]">
+                PARTY STATUS — PLAYER 1 &amp; PLAYER 2
+              </h2>
+              <span class="font-pixel-body text-lg sm:text-xl font-bold px-3 py-0.5 rounded bg-[#fff3b0] border-2 border-[#2b2118]">
+                CO-OP SYNERGY: MAX LV.99
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <!-- Player 1: Fadli -->
+              <div class="bg-[#fff8eb] border-[3px] border-[#2b2118] rounded-lg p-4 sm:p-5 shadow-[0_4px_0_#2b2118]">
+                <div class="flex items-center gap-3 pb-3 mb-4 border-b-2 border-dashed border-[#c9b79c]">
+                  <div class="w-12 h-12 rounded bg-[#dbeafe] border-2 border-[#2b2118] flex items-center justify-center font-pixel-title text-xs text-[#1d3557]">
+                    P1
+                  </div>
+                  <div>
+                    <h3 class="font-pixel-title text-xs sm:text-sm text-[#264653]">FADLI</h3>
+                    <p class="font-pixel-body text-lg text-[#6c584c]">Class: Storyteller &amp; Coffee Ranger</p>
+                  </div>
+                </div>
+
+                <div class="space-y-3 font-pixel-body text-xl" id="stats-p1">
+                  <!-- Rendered via JS -->
+                </div>
+              </div>
+
+              <!-- Player 2: Indah -->
+              <div class="bg-[#fff8eb] border-[3px] border-[#2b2118] rounded-lg p-4 sm:p-5 shadow-[0_4px_0_#2b2118]">
+                <div class="flex items-center gap-3 pb-3 mb-4 border-b-2 border-dashed border-[#c9b79c]">
+                  <div class="w-12 h-12 rounded bg-[#ffe5ec] border-2 border-[#2b2118] flex items-center justify-center font-pixel-title text-xs text-[#b53752]">
+                    P2
+                  </div>
+                  <div>
+                    <h3 class="font-pixel-title text-xs sm:text-sm text-[#c94a63]">INDAH</h3>
+                    <p class="font-pixel-body text-lg text-[#6c584c]">Class: Botanist &amp; Harmony Mage</p>
+                  </div>
+                </div>
+
+                <div class="space-y-3 font-pixel-body text-xl" id="stats-p2">
+                  <!-- Rendered via JS -->
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- -----------------------------------------------------------------
+               TAB 4: [RSVP & GIFT] CONFIRMATION & INVENTORY
+               ----------------------------------------------------------------- -->
+          <section id="tab-rsvp" class="tab-panel hidden space-y-5">
+            <h2 class="font-pixel-title text-sm sm:text-lg text-[#2b2118]">
+              RSVP &amp; GIFT INVENTORY
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <!-- RSVP Dialogue Box -->
+              <div class="bg-[#fff8eb] border-[3px] border-[#2b2118] rounded-lg p-4 sm:p-5 shadow-[0_4px_0_#2b2118] space-y-4">
+                <div>
+                  <h3 class="font-pixel-title text-xs sm:text-sm text-[#2b2118] mb-1">
+                    KONFIRMASI KEHADIRAN (RSVP)
+                  </h3>
+                  <p class="font-pixel-body text-xl text-[#5c4738]">
+                    Pilih responmu untuk mengirim balasan instan ke log perayaan:
+                  </p>
+                </div>
+
+                <div class="space-y-2.5">
+                  <button
+                    type="button"
+                    data-rsvp="yes"
+                    class="rsvp-choice-btn w-full pixel-btn bg-[#74c69d] text-[#2b2118] text-[10px] sm:text-xs py-3 px-3 rounded text-left"
+                  >
+                    ▶ HADIR / YES (JOIN PARTY!)
+                  </button>
+                  <button
+                    type="button"
+                    data-rsvp="wish"
+                    class="rsvp-choice-btn w-full pixel-btn bg-[#ffd166] text-[#2b2118] text-[10px] sm:text-xs py-3 px-3 rounded text-left"
+                  >
+                    ▶ KIRIM DOA (SEND BLESSING)
+                  </button>
+                  <button
+                    type="button"
+                    data-rsvp="no"
+                    class="rsvp-choice-btn w-full pixel-btn bg-[#e9dec8] text-[#2b2118] text-[10px] sm:text-xs py-3 px-3 rounded text-left"
+                  >
+                    ▶ TIDAK DAPAT HADIR (REMOTE SUPPORT)
+                  </button>
+                </div>
+
+                <!-- Instant Retro Dialogue Output -->
+                <div class="pixel-panel-dark p-3.5 sm:p-4 min-h-[110px]">
+                  <p class="font-pixel-title text-[10px] text-[#ffd166] mb-1.5">[ SYSTEM RESPONSE ]</p>
+                  <p id="rsvp-response-text" class="font-pixel-body text-xl leading-snug text-[#fff8eb]">
+                    Menunggu pilihan responmu, Traveler... Pilih salah satu tombol di atas!
+                  </p>
+                </div>
+              </div>
+
+              <!-- Wedding Gift / Inventory Box -->
+              <div class="bg-[#fff8eb] border-[3px] border-[#2b2118] rounded-lg p-4 sm:p-5 shadow-[0_4px_0_#2b2118] space-y-4">
+                <div>
+                  <h3 class="font-pixel-title text-xs sm:text-sm text-[#2b2118] mb-1">
+                    GIFT INVENTORY (AMPLOP DIGITAL)
+                  </h3>
+                  <p class="font-pixel-body text-xl text-[#5c4738]">
+                    Kehadiran dan doamu sudah menjadi hadiah utama. Jika ingin berbagi item dukungan:
+                  </p>
+                </div>
+
+                <!-- Mock Account 1 -->
+                <div class="bg-[#fffdf7] border-2 border-[#2b2118] rounded-md p-3 flex items-center justify-between gap-3">
+                  <div>
+                    <span class="font-pixel-title text-[10px] text-[#264653] block">ITEM SLOT #01 • BANK BCA (DUMMY)</span>
+                    <span id="gift-acc-1" class="font-pixel-body text-2xl font-bold text-[#2b2118]">1234-5678-90</span>
+                    <span class="font-pixel-body text-lg text-[#6c584c] block">a.n. Fadli Pratama (Draft)</span>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy-target="gift-acc-1"
+                    class="copy-gift-btn pixel-btn bg-[#90e0ef] text-[#2b2118] text-[10px] px-3 py-2.5 rounded shrink-0"
+                  >
+                    COPY
+                  </button>
+                </div>
+
+                <!-- Mock Account 2 -->
+                <div class="bg-[#fffdf7] border-2 border-[#2b2118] rounded-md p-3 flex items-center justify-between gap-3">
+                  <div>
+                    <span class="font-pixel-title text-[10px] text-[#c94a63] block">ITEM SLOT #02 • E-WALLET / MANDIRI (DUMMY)</span>
+                    <span id="gift-acc-2" class="font-pixel-body text-2xl font-bold text-[#2b2118]">9870-0112-3456</span>
+                    <span class="font-pixel-body text-lg text-[#6c584c] block">a.n. Indah Kusuma (Draft)</span>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy-target="gift-acc-2"
+                    class="copy-gift-btn pixel-btn bg-[#ffccd5] text-[#2b2118] text-[10px] px-3 py-2.5 rounded shrink-0"
+                  >
+                    COPY
+                  </button>
+                </div>
+
+                <!-- Toast Feedback Banner -->
+                <div
+                  id="copy-toast"
+                  role="status"
+                  aria-live="polite"
+                  class="hidden bg-[#2b2118] text-[#ffd166] font-pixel-body text-xl px-3.5 py-2 rounded border-2 border-[#f4a261]"
+                >
+                  ✓ Tersalin ke clipboard!
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Bottom Footer Bar inside Game Frame -->
+        <footer class="bg-[#f3e5c8] border-t-4 border-[#2b2118] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 font-pixel-body text-lg text-[#4a392b]">
+          <span>♥ THE WEDDING OF FADLI &amp; INDAH</span>
+          <button
+            id="back-to-title-btn"
+            type="button"
+            class="underline hover:text-[#d94e67] font-bold cursor-pointer"
+          >
+            [Kembali ke Title Screen]
+          </button>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       INTERACTIVE LOGIC, TYPEWRITER ENGINE & 8-BIT WEB AUDIO SYNTHESIZER
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -----------------------------------------------------------------------
+      // 1. 8-BIT CHIPTUNE SOUND EFFECT ENGINE (Web Audio API, Off by Default)
+      // -----------------------------------------------------------------------
+      const sfxEngine = {
+        enabled: false,
+        ctx: null,
+
+        ensureContext() {
+          try {
+            if (!this.ctx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (AudioCtx) {
+                this.ctx = new AudioCtx();
+              }
+            }
+            if (this.ctx && this.ctx.state === 'suspended') {
+              this.ctx.resume();
+            }
+          } catch (err) {
+            // Gracefully ignore if Web Audio is blocked
+          }
+        },
+
+        toggle() {
+          this.enabled = !this.enabled;
+          if (this.enabled) {
+            this.ensureContext();
+            this.playBlip(660, 0.08, 'square');
+          }
+          this.updateUI();
+        },
+
+        updateUI() {
+          const btn = document.getElementById('audio-toggle-btn');
+          const icon = document.getElementById('audio-icon');
+          const label = document.getElementById('audio-label');
+          if (!btn || !icon || !label) return;
+
+          btn.setAttribute('aria-pressed', String(this.enabled));
+          if (this.enabled) {
+            icon.textContent = '🔊';
+            label.textContent = '8-BIT SFX: ON';
+          } else {
+            icon.textContent = '🔇';
+            label.textContent = '8-BIT SFX: OFF';
+          }
+        },
+
+        playBlip(freq = 520, duration = 0.07, type = 'square') {
+          if (!this.enabled) return;
+          this.ensureContext();
+          if (!this.ctx) return;
+
+          try {
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+
+            osc.start(now);
+            osc.stop(now + duration);
+          } catch (err) {
+            // Ignore audio scheduling errors
+          }
+        },
+
+        playFanfare() {
+          if (!this.enabled) return;
+          this.ensureContext();
+          if (!this.ctx) return;
+
+          // Classic short 16-bit celebration arpeggio: C5 - E5 - G5 - C6
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            setTimeout(() => {
+              this.playBlip(freq, idx === notes.length - 1 ? 0.24 : 0.1, 'square');
+            }, idx * 95);
+          });
+        }
+      };
+
+      // -----------------------------------------------------------------------
+      // 2. DATA DEFINITIONS (Story Cutscenes, Player Stats, RSVP Responses)
+      // -----------------------------------------------------------------------
+      const STORY_CHAPTERS = [
+        {
+          chapterLabel: 'CHAPTER 1 / 4',
+          levelTitle: 'LEVEL 01: FIRST ENCOUNTER',
+          yearTag: '[2022 • BANDUNG]',
+          text: 'Di sebuah sore yang teduh di Bandung, dua jalur petualangan bertemu secara tak terduga. Dari obrolan ringan soal kopi dan perjalanan pulang, muncul rasa nyaman yang perlahan tumbuh.'
+        },
+        {
+          chapterLabel: 'CHAPTER 2 / 4',
+          levelTitle: 'LEVEL 02: CO-OP & SIDE QUESTS',
+          yearTag: '[2023 – 2024 • JOURNEY]',
+          text: 'Hujan, macet kota, hingga rencana kecil yang sering meleset dilewati bersama. Setiap tantangan justru memperkuat kerja sama tim—saling menguatkan di hari cerah maupun mendung.'
+        },
+        {
+          chapterLabel: 'CHAPTER 3 / 4',
+          levelTitle: 'LEVEL 03: THE PROMISE RING',
+          yearTag: '[2025 • MILESTONE]',
+          text: 'Setelah melewati banyak bab berkesan, satu pertanyaan besar diajukan dengan penuh keyakinan: melangkah lebih jauh sebagai pasangan satu tujuan dan rumah saling pulang.'
+        },
+        {
+          chapterLabel: 'CHAPTER 4 / 4',
+          levelTitle: 'FINAL STAGE: WEDDING QUEST',
+          yearTag: '[2027 • NEW CHAPTER]',
+          text: 'Kini tiba saatnya membuka babak baru. Kami menantikan kehadiran dan doa restu terbaikmu untuk menjadi saksi dimulainya perjalanan pernikahan Fadli & Indah.'
+        }
+      ];
+
+      const PLAYER_1_STATS = [
+        { label: 'PATIENCE', value: 92, color: '#4ea8de' },
+        { label: 'SUPPORT', value: 96, color: '#52b788' },
+        { label: 'TEAMWORK', value: 95, color: '#f4a261' },
+        { label: 'HAPPINESS', value: 99, color: '#e56b6f' }
+      ];
+
+      const PLAYER_2_STATS = [
+        { label: 'PATIENCE', value: 94, color: '#4ea8de' },
+        { label: 'SUPPORT', value: 98, color: '#52b788' },
+        { label: 'TEAMWORK', value: 97, color: '#f4a261' },
+        { label: 'HAPPINESS', value: 100, color: '#ff758f' }
+      ];
+
+      const RSVP_RESPONSES = {
+        yes: '★ QUEST ACCEPTED! Terima kasih sudah mengonfirmasi HADIR. Sampai jumpa di hari bahagia Fadli & Indah (Draft Preview)!',
+        wish: '♥ BLESSING SENT! Doa dan ucapan hangatmu sudah tercatat di hati kedua mempelai. Terima kasih banyak atas perhatiannya!',
+        no: '✉ MESSAGE RECEIVED! Meski belum bisa hadir langsung, dukungan dan doamu tetap sangat berarti bagi kami. Terima kasih!'
+      };
+
+      // -----------------------------------------------------------------------
+      // 3. STATE & TYPEWRITER CONTROLLER
+      // -----------------------------------------------------------------------
+      let currentStoryIndex = 0;
+      let typewriterTimer = null;
+
+      function renderStatBars(containerId, statsList) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        container.innerHTML = statsList
+          .map(
+            (stat) => `
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-[#2b2118]">${stat.label}</span>
+                <span class="font-bold text-[#4a392b]">${stat.value} / 100</span>
+              </div>
+              <div class="stat-track">
+                <div
+                  class="stat-fill"
+                  style="width: ${stat.value}%; background-color: ${stat.color};"
+                ></div>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      function renderStoryDots() {
+        const dotsWrap = document.getElementById('story-step-dots');
+        if (!dotsWrap) return;
+
+        dotsWrap.innerHTML = STORY_CHAPTERS.map((_, idx) => {
+          const isCurrent = idx === currentStoryIndex;
+          return `
+            <button
+              type="button"
+              data-story-dot="${idx}"
+              class="px-2.5 py-1 text-base sm:text-lg font-pixel-body font-bold rounded border-2 border-[#2b2118] cursor-pointer transition ${
+                isCurrent
+                  ? 'bg-[#ffd166] text-[#2b2118]'
+                  : 'bg-[#fff8eb] text-[#6c584c] hover:bg-[#f3e5c8]'
+              }"
+            >
+              CH.0${idx + 1}
+            </button>
+          `;
+        }).join('');
+
+        dotsWrap.querySelectorAll('[data-story-dot]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetIdx = Number(btn.getAttribute('data-story-dot'));
+            if (!Number.isNaN(targetIdx)) {
+              sfxEngine.playBlip(580, 0.06, 'square');
+              showStoryChapter(targetIdx);
+            }
+          });
+        });
+      }
+
+      function runTypewriter(fullText) {
+        const targetEl = document.getElementById('story-typewriter');
+        if (!targetEl) return;
+
+        if (typewriterTimer) {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
+        }
+
+        targetEl.textContent = '';
+        let charIndex = 0;
+
+        typewriterTimer = setInterval(() => {
+          if (charIndex < fullText.length) {
+            targetEl.textContent += fullText.charAt(charIndex);
+            charIndex += 1;
+          } else {
+            clearInterval(typewriterTimer);
+            typewriterTimer = null;
+          }
+        }, 22);
+      }
+
+      function showStoryChapter(index) {
+        const safeIndex =
+          ((index % STORY_CHAPTERS.length) + STORY_CHAPTERS.length) % STORY_CHAPTERS.length;
+        currentStoryIndex = safeIndex;
+
+        const chapter = STORY_CHAPTERS[currentStoryIndex];
+        const badgeEl = document.getElementById('story-chapter-badge');
+        const titleEl = document.getElementById('story-title');
+        const yearEl = document.getElementById('story-year');
+
+        if (badgeEl) badgeEl.textContent = chapter.chapterLabel;
+        if (titleEl) titleEl.textContent = chapter.levelTitle;
+        if (yearEl) yearEl.textContent = chapter.yearTag;
+
+        renderStoryDots();
+        runTypewriter(chapter.text);
+      }
+
+      // -----------------------------------------------------------------------
+      // 4. TAB SWITCHING & SCREEN TRANSITIONS
+      // -----------------------------------------------------------------------
+      function switchTab(tabName) {
+        const tabs = document.querySelectorAll('.nav-tab');
+        const panels = document.querySelectorAll('.tab-panel');
+
+        tabs.forEach((btn) => {
+          const isTarget = btn.getAttribute('data-tab') === tabName;
+          if (isTarget) {
+            btn.classList.add('pixel-btn-active');
+            btn.classList.remove('bg-[#fffdf7]', 'text-[#2b2118]');
+          } else {
+            btn.classList.remove('pixel-btn-active');
+            btn.classList.add('bg-[#fffdf7]', 'text-[#2b2118]');
+          }
+        });
+
+        panels.forEach((panel) => {
+          if (panel.id === `tab-${tabName}`) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+
+        if (tabName === 'story') {
+          showStoryChapter(currentStoryIndex);
+        }
+      }
+
+      function enterGameWorld() {
+        sfxEngine.playFanfare();
+        const titleScreen = document.getElementById('title-screen');
+        const gameWorld = document.getElementById('game-world');
+
+        if (titleScreen) titleScreen.classList.add('hidden');
+        if (gameWorld) gameWorld.classList.remove('hidden');
+
+        switchTab('story');
+      }
+
+      function returnToTitleScreen() {
+        sfxEngine.playBlip(440, 0.08, 'square');
+        if (typewriterTimer) {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
+        }
+        const titleScreen = document.getElementById('title-screen');
+        const gameWorld = document.getElementById('game-world');
+
+        if (gameWorld) gameWorld.classList.add('hidden');
+        if (titleScreen) titleScreen.classList.remove('hidden');
+      }
+
+      // -----------------------------------------------------------------------
+      // 5. CLIPBOARD COPY HELPER WITH TOAST FEEDBACK
+      // -----------------------------------------------------------------------
+      function copyTextWithToast(textToCopy, toastMessage) {
+        const toastEl = document.getElementById('copy-toast');
+
+        const showToast = (msg) => {
+          if (!toastEl) return;
+          toastEl.textContent = msg;
+          toastEl.classList.remove('hidden');
+          sfxEngine.playBlip(784, 0.09, 'square');
+          clearTimeout(showToast._hideTimer);
+          showToast._hideTimer = setTimeout(() => {
+            toastEl.classList.add('hidden');
+          }, 2600);
+        };
+
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = textToCopy;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.left = '-9999px';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          const copied = document.execCommand('copy');
+          document.body.removeChild(tempInput);
+
+          if (copied) {
+            showToast(toastMessage);
+            return;
+          }
+        } catch (err) {
+          // Fallback below
+        }
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard
+            .writeText(textToCopy)
+            .then(() => showToast(toastMessage))
+            .catch(() => showToast('✓ Nomor: ' + textToCopy + ' (siap disalin manual)'));
+        } else {
+          showToast('✓ Nomor: ' + textToCopy + ' (siap disalin manual)');
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // 6. INITIALIZATION & EVENT LISTENERS
+      // -----------------------------------------------------------------------
+      document.addEventListener('DOMContentLoaded', () => {
+        renderStatBars('stats-p1', PLAYER_1_STATS);
+        renderStatBars('stats-p2', PLAYER_2_STATS);
+        sfxEngine.updateUI();
+
+        // Audio toggle button
+        const audioBtn = document.getElementById('audio-toggle-btn');
+        if (audioBtn) {
+          audioBtn.addEventListener('click', () => sfxEngine.toggle());
+        }
+
+        // PRESS START button
+        const startBtn = document.getElementById('press-start-btn');
+        if (startBtn) {
+          startBtn.addEventListener('click', enterGameWorld);
+        }
+
+        // Back to title screen
+        const backTitleBtn = document.getElementById('back-to-title-btn');
+        if (backTitleBtn) {
+          backTitleBtn.addEventListener('click', returnToTitleScreen);
+        }
+
+        // Navigation tabs
+        document.querySelectorAll('.nav-tab').forEach((tabBtn) => {
+          tabBtn.addEventListener('click', () => {
+            const targetTab = tabBtn.getAttribute('data-tab');
+            if (targetTab) {
+              sfxEngine.playBlip(620, 0.06, 'square');
+              switchTab(targetTab);
+            }
+          });
+        });
+
+        // Story controls
+        const prevStoryBtn = document.getElementById('story-prev-btn');
+        const nextStoryBtn = document.getElementById('story-next-btn');
+        const replayStoryBtn = document.getElementById('story-replay-btn');
+
+        if (prevStoryBtn) {
+          prevStoryBtn.addEventListener('click', () => {
+            sfxEngine.playBlip(500, 0.06, 'square');
+            showStoryChapter(currentStoryIndex - 1);
+          });
+        }
+
+        if (nextStoryBtn) {
+          nextStoryBtn.addEventListener('click', () => {
+            sfxEngine.playBlip(680, 0.06, 'square');
+            showStoryChapter(currentStoryIndex + 1);
+          });
+        }
+
+        if (replayStoryBtn) {
+          replayStoryBtn.addEventListener('click', () => {
+            sfxEngine.playBlip(540, 0.06, 'square');
+            runTypewriter(STORY_CHAPTERS[currentStoryIndex].text);
+          });
+        }
+
+        // Mini-map toggle in [QUEST]
+        const toggleMapBtn = document.getElementById('toggle-minimap-btn');
+        const miniMapBox = document.getElementById('pixel-minimap-box');
+        if (toggleMapBtn && miniMapBox) {
+          toggleMapBtn.addEventListener('click', () => {
+            sfxEngine.playBlip(640, 0.07, 'square');
+            miniMapBox.classList.toggle('hidden');
+          });
+        }
+
+        // RSVP response buttons
+        const rsvpTextEl = document.getElementById('rsvp-response-text');
+        document.querySelectorAll('.rsvp-choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const choice = btn.getAttribute('data-rsvp');
+            if (choice && RSVP_RESPONSES[choice] && rsvpTextEl) {
+              rsvpTextEl.textContent = RSVP_RESPONSES[choice];
+              if (choice === 'yes') {
+                sfxEngine.playFanfare();
+              } else {
+                sfxEngine.playBlip(700, 0.08, 'square');
+              }
+            }
+          });
+        });
+
+        // Copy gift buttons
+        document.querySelectorAll('.copy-gift-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-copy-target');
+            const targetEl = targetId ? document.getElementById(targetId) : null;
+            const rawVal = targetEl ? targetEl.textContent.trim() : '';
+            if (rawVal) {
+              copyTextWithToast(
+                rawVal,
+                `✓ Nomor ${rawVal} berhasil disalin ke clipboard (Draft)!`
+              );
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
